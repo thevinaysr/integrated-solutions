@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Integrated Technologies | Aadhaar, Banking & IT Services</title>
+    <meta name="description" content="Your trusted local service center for Aadhaar updates, SBI CSP Banking, KSRTC travel bookings, and CSC IT services. Fast, hassle-free, and verified.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS with custom config -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#1E3A8A', // Trust Blue
+                        secondary: '#3B82F6', // Action Blue
+                        accent: '#F97316', // Govt Orange
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .fade-in { animation: fadeIn 0.8s ease-in-out forwards; opacity: 0; }
+        .delay-100 { animation-delay: 100ms; }
+        .delay-200 { animation-delay: 200ms; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .service-card {
+            transition: all 0.3s ease;
+            border: 1px solid #e2e8f0;
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            border-color: #3B82F6;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #1E3A8A 0%, #1e40af 100%);
+        }
+        /* Hide scrollbar for neatness */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="font-sans bg-slate-50 text-slate-800 antialiased">
+    
+    <!-- Top Bar -->
+    <div class="bg-primary text-white py-2 px-4 text-xs font-medium hidden md:block">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <p class="flex items-center gap-2"><i data-lucide="info" class="w-4 h-4"></i> Official CSC & SBI Customer Service Point</p>
+            <div class="flex items-center gap-4">
+                <a href="tel:+919876543210" class="flex items-center gap-1 hover:text-blue-200 transition"><i data-lucide="phone" class="w-3 h-3"></i> +91 98765 43210</a>
+                <span class="flex items-center gap-1"><i data-lucide="clock" class="w-3 h-3"></i> Mon-Sat: 9:00 AM - 7:00 PM</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-3">
+                    <div class="h-10 w-10 bg-gradient-to-br from-primary to-secondary rounded-lg flex items-center justify-center text-white shadow-md">
+                        <i data-lucide="layers" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <span class="font-bold text-xl text-primary leading-tight block">Integrated</span>
+                        <span class="font-semibold text-sm text-slate-500 leading-tight block uppercase tracking-wider">Technologies</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#services" class="text-slate-600 hover:text-primary font-medium transition">Services</a>
+                    <a href="#about" class="text-slate-600 hover:text-primary font-medium transition">About Us</a>
+                    <a href="#testimonials" class="text-slate-600 hover:text-primary font-medium transition">Reviews</a>
+                    <a href="#contact" class="text-slate-600 hover:text-primary font-medium transition">Contact</a>
+                    <a href="tel:+919876543210" class="bg-accent hover:bg-orange-600 text-white px-5 py-2.5 rounded-md font-semibold transition flex items-center gap-2 shadow-md hover:shadow-lg">
+                        <i data-lucide="phone-call" class="w-4 h-4"></i> Call Now
+                    </a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="p-2 rounded-md text-slate-600 hover:text-primary focus:outline-none">
+                        <i data-lucide="menu" class="w-6 h-6" id="menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 absolute w-full shadow-lg">
+            <div class="px-4 py-4 space-y-3">
+                <a href="#services" class="block text-base font-medium text-slate-700 hover:text-primary p-2 border-b border-slate-50">Services</a>
+                <a href="#about" class="block text-base font-medium text-slate-700 hover:text-primary p-2 border-b border-slate-50">About Us</a>
+                <a href="#contact" class="block text-base font-medium text-slate-700 hover:text-primary p-2 border-b border-slate-50">Contact</a>
+                <a href="tel:+919876543210" class="block text-center mt-4 bg-primary text-white px-4 py-3 rounded-md font-medium"> Call +91 98765 43210</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative bg-white overflow-hidden py-16 md:py-24">
+        <!-- Abstract gradient blobs -->
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-blue-50 opacity-50 blur-3xl z-0"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-orange-50 opacity-50 blur-3xl z-0"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col md:flex-row items-center gap-12">
+            <div class="w-full md:w-1/2 fade-in">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-50 text-blue-700 font-semibold text-sm mb-6 border border-blue-100">
+                    <i data-lucide="shield-check" class="w-4 h-4 text-secondary"></i> Trusted Local Service Center
+                </div>
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-slate-900 leading-tight mb-6">
+                    All Government & <span class="text-primary">Banking Services</span> in One Place
+                </h1>
+                <p class="text-lg text-slate-600 mb-8 leading-relaxed">
+                    Skip the long queues. Integrated Technologies is your verified partner for Aadhaar updates, SBI banking, travel ticketing, and official digital services. Fast, hassle-free, and secure.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="https://wa.me/919876543210" target="_blank" class="bg-green-500 hover:bg-green-600 text-white px-8 py-3.5 rounded-md font-semibold transition flex justify-center items-center gap-2 shadow-lg hover:shadow-xl w-full sm:w-auto text-lg">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+                        WhatsApp Us
+                    </a>
+                    <a href="#services" class="bg-white border-2 border-slate-200 hover:border-primary text-slate-700 hover:text-primary px-8 py-3.5 rounded-md font-semibold transition flex justify-center items-center gap-2 shadow-sm w-full sm:w-auto text-lg">
+                        Explore Services
+                    </a>
+                </div>
+                
+                <div class="mt-8 flex items-center gap-4 text-sm text-slate-500 font-medium">
+                    <span class="flex items-center gap-1"><i data-lucide="check-circle" class="w-4 h-4 text-green-500"></i> No Hidden Fees</span>
+                    <span class="flex items-center gap-1"><i data-lucide="check-circle" class="w-4 h-4 text-green-500"></i> Expert Assistance</span>
+                </div>
+            </div>
+            
+            <div class="w-full md:w-1/2 fade-in delay-100 flex justify-center mt-8 md:mt-0">
+                <div class="relative w-full max-w-lg aspect-square sm:aspect-[4/3] md:aspect-square bg-slate-100 rounded-2xl overflow-hidden shadow-2xl border-4 border-white">
+                    <img src="https://images.unsplash.com/photo-1556740714-a8395b3bf30f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Customer receiving friendly technical service at our center" class="w-full h-full object-cover">
+                    <!-- overlay badge -->
+                    <div class="absolute bottom-6 left-6 right-6 bg-white/95 backdrop-blur rounded-xl p-4 shadow-lg border border-slate-100 flex items-center gap-4">
+                        <div class="h-12 w-12 bg-orange-100 text-accent rounded-full flex items-center justify-center flex-shrink-0">
+                            <i data-lucide="star" class="w-6 h-6 fill-accent"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-slate-900">Highly Rated</p>
+                            <p class="text-sm text-slate-500">Local choice for 5000+ residents</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 fade-in">
+                <h2 class="text-primary font-bold tracking-wide uppercase text-sm mb-2">Our Core Services</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Everything you need, right here.</h3>
+                <p class="text-slate-600 text-lg">We offer a comprehensive range of citizen services, bringing essential government and financial tools directly to your neighborhood.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                
+                <!-- Service 1: Aadhaar -->
+                <div class="service-card bg-white rounded-xl p-8 relative overflow-hidden group fade-in delay-100">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-orange-50 rounded-bl-full -z-10 transition-transform group-hover:scale-110"></div>
+                    <div class="w-14 h-14 bg-orange-100 text-accent rounded-lg flex items-center justify-center mb-6 shadow-sm">
+                        <i data-lucide="fingerprint" class="w-8 h-8"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-3 group-hover:text-primary transition-colors">Aadhaar Services</h4>
+                    <ul class="text-slate-600 space-y-2 mb-6">
+                        <li class="flex items-start gap-2"><i data-lucide="chevron-right" class="w-4 h-4 text-accent mt-1 flex-shrink-0"></i> <strong>New Baal Aadhaar (0-5 Years)</strong></li>
+                        <li class="flex items-start gap-2"><i data-lucide="chevron-right" class="w-4 h-4 text-accent mt-1 flex-shrink-0"></i> Mobile Number Update</li>
+                        <li class="flex items-start gap-2"><i data-lucide="chevron-right" class="w-4 h-4 text-accent mt-1 flex-shrink-0"></i> Address / Name Change</li>
+                        <li class="flex items-start gap-2"><i data-lucide="chevron-right" class="w-4 h-4 text-accent mt-1 flex-shrink-0"></i> Biometric Update</li>
+                    </ul>
+                    <a href="https://wa.me/919876543210" class="text-primary font-semibold flex items-center gap-1 hover:gap-2 transition-all">Book Appointment <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+                </div>
+
+                <!-- Service 2: SBI CSP -->
+                <div class="service-card bg-white rounded-xl p-8 relative overflow-hidden group fade-in delay-200">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-blue-50 rounded-bl-full -z-10 transition-transform group-hover:scale-110"></div>
+                    <div class="w-14 h-14 bg-blue-100 text-primary rounded-lg flex items-center justify-center mb-6 shadow-sm">
+                        <i data-lucide="landmark" class="w-8 h-8"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-3 group-hover:text-primary transition-colors">SBI Mini Bank (CSP)</h4>
+                    <ul class="text-slate-600 space-y-2 mb-6">
+                        <li class="flex items-start gap-2"><i data-lucide="chevron-right" class="w-4 h-4 text-primary mt-1 flex-shrink-0"></i> Cash Deposit & Withdrawal</li>
+                        <li class="flex items-start gap-2"><i data-lucide="chevron-right" class="w-4 h-4 text-primary mt-1 flex-shrink-0"></i> AEPS (Aadhaar Payments)</li>
+                        <li class="flex items-start gap-2"><i data-lucide="chevron-right" class="w-4 h-4 text-primary mt-1 flex-shrink-0"></i> Loan Repayments</li>
+                        <li class="flex items-start gap-2"><i data-lucide="chevron-right" class="w-4 h-4 text-primary mt-1 flex-shrink-0"></i> Account Re-KYC Update</li>
+                    </ul>
+                    <a href="https://wa.me/919876543210" class="text-primary font-semibold flex items-center gap-1 hover:gap-2 transition-all">Quick Query <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+                </div>
+
+                <!-- Service 3: Travel -->
+                <div class="service-card bg-white rounded-xl p-8 relative overflow-hidden group fade-in delay-100">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-green-50 rounded-bl-full -z-10 transition-transform group-hover:scale-110"></div>
+                    <div class="w-14 h-14 bg-green-100 text-green-600 rounded-lg flex items-center justify-center mb-6 shadow-sm">
+                        <i data-lucide="bus-front" class="w-8 h-8"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-3 group-hover:text-primary transition-colors">Travel Bookings</h4>
+                    <ul class="text-slate-600 space-y-2 mb-6">
+                        <li class="flex items-start gap-2"><i data-lucide="chevron-right" class="w-4 h-4 text-green-500 mt-1 flex-shrink-0"></i> <strong>KSRTC Bus Reservations</strong></li>
+                        <li class="flex items-start gap-2"><i data-lucide="chevron-right" class="w-4 h-4 text-green-500 mt-1 flex-shrink-0"></i> Train Ticketing (IRCTC)</li>
+                        <li class="flex items-start gap-2"><i data-lucide="chevron-right" class="w-4 h-4 text-green-500 mt-1 flex-shrink-0"></i> Flight Bookings</li>
+                        <li class="flex items-start gap-2"><i data-lucide="chevron-right" class="w-4 h-4 text-green-500 mt-1 flex-shrink-0"></i> Holiday Packages</li>
+                    </ul>
+                    <a href="https://wa.me/919876543210" class="text-primary font-semibold flex items-center gap-1 hover:gap-2 transition-all">Book Tickets <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+                </div>
+
+                <!-- Service 4: General IT -->
+                <div class="service-card bg-white rounded-xl p-8 relative overflow-hidden group fade-in delay-200">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-purple-50 rounded-bl-full -z-10 transition-transform group-hover:scale-110"></div>
+                    <div class="w-14 h-14 bg-purple-100 text-purple-600 rounded-lg flex items-center justify-center mb-6 shadow-sm">
+                        <i data-lucide="monitor" class="w-8 h-8"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-3 group-hover:text-primary transition-colors">General IT Services</h4>
+                    <ul class="text-slate-600 space-y-2 mb-6">
+                        <li class="flex items-start gap-2"><i data-lucide="chevron-right" class="w-4 h-4 text-purple-500 mt-1 flex-shrink-0"></i> Official CSC Services</li>
+                        <li class="flex items-start gap-2"><i data-lucide="chevron-right" class="w-4 h-4 text-purple-500 mt-1 flex-shrink-0"></i> PAN Card Application</li>
+                        <li class="flex items-start gap-2"><i data-lucide="chevron-right" class="w-4 h-4 text-purple-500 mt-1 flex-shrink-0"></i> Passport Assistance</li>
+                        <li class="flex items-start gap-2"><i data-lucide="chevron-right" class="w-4 h-4 text-purple-500 mt-1 flex-shrink-0"></i> Printouts, Scans & Lamination</li>
+                    </ul>
+                    <a href="https://wa.me/919876543210" class="text-primary font-semibold flex items-center gap-1 hover:gap-2 transition-all">Enquire Now <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section id="about" class="py-20 gradient-bg text-white relative">
+        <!-- Decoration -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <svg class="absolute -top-24 -right-24 text-white opacity-5 w-96 h-96" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0l3.09 6.26L22 7.27l-5 4.87 1.18 6.88L12 15.77l-6.18 3.25L7 12.14 2 7.27l6.91-1.01L12 0z"/></svg>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                <div class="w-full lg:w-1/2 fade-in">
+                    <h2 class="text-blue-200 font-bold tracking-wide uppercase text-sm mb-2">Why Integrated Technologies?</h2>
+                    <h3 class="text-3xl md:text-4xl font-bold mb-6">Simplifying Digital Life for Our Community</h3>
+                    <p class="text-blue-100 text-lg mb-8 leading-relaxed">
+                        For years, we have served the community with a clear mission: making government and banking work easy, fast, and transparent. We understand the confusion around Aadhaar forms and banking KYC, which is why our verified staff assists you at every step.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4 bg-white/10 border border-white/20 p-4 rounded-lg backdrop-blur-sm">
+                            <div class="bg-accent p-2 rounded-md"><i data-lucide="zap" class="text-white w-6 h-6"></i></div>
+                            <div>
+                                <h4 class="font-bold text-lg">Fast Processing</h4>
+                                <p class="text-blue-200 text-sm">No unnecessary waiting or return trips. We get it right.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 bg-white/10 border border-white/20 p-4 rounded-lg backdrop-blur-sm">
+                            <div class="bg-secondary p-2 rounded-md"><i data-lucide="shield-check" class="text-white w-6 h-6"></i></div>
+                            <div>
+                                <h4 class="font-bold text-lg">Official & Safe</h4>
+                                <p class="text-blue-200 text-sm">Authorized partner for Common Service Center (CSC) & SBI.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="w-full lg:w-1/2">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-white rounded-xl p-6 text-center text-slate-800 shadow-xl transform translate-y-6">
+                            <h4 class="text-4xl font-bold text-primary mb-2">10k+</h4>
+                            <p class="font-medium text-slate-600">Happy Customers</p>
+                        </div>
+                        <div class="bg-white rounded-xl p-6 text-center text-slate-800 shadow-xl">
+                            <h4 class="text-4xl font-bold text-accent mb-2">100%</h4>
+                            <p class="font-medium text-slate-600">Secure Process</p>
+                        </div>
+                        <div class="bg-white rounded-xl p-6 text-center text-slate-800 shadow-xl transform translate-y-6">
+                            <h4 class="text-4xl font-bold text-primary mb-2">5+</h4>
+                            <p class="font-medium text-slate-600">Years Excellence</p>
+                        </div>
+                        <div class="bg-white rounded-xl p-6 text-center text-slate-800 shadow-xl">
+                            <h4 class="text-4xl font-bold text-green-500 mb-2">99%</h4>
+                            <p class="font-medium text-slate-600">Success Rate</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 fade-in">
+                <h2 class="text-primary font-bold tracking-wide uppercase text-sm mb-2">Customer Feedback</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Trusted by the Locals</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Review 1 -->
+                <div class="bg-slate-50 p-8 rounded-xl border border-slate-100 relative">
+                    <i data-lucide="quote" class="absolute top-6 right-8 w-12 h-12 text-slate-200"></i>
+                    <div class="flex items-center gap-1 text-accent mb-4">
+                        <i data-lucide="star" class="w-4 h-4 fill-accent"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-accent"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-accent"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-accent"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-accent"></i>
+                    </div>
+                    <p class="text-slate-600 mb-6 italic">"Excellent service for Baal Aadhaar! I brought my 2-year-old and the staff handled everything smoothly without us having to stand in lines at the main office."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-blue-100 text-primary font-bold rounded-full flex items-center justify-center">R</div>
+                        <div>
+                            <h4 class="font-bold text-slate-900">Ramesh K.</h4>
+                            <p class="text-sm text-slate-500">Local Resident</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="bg-slate-50 p-8 rounded-xl border border-slate-100 relative">
+                    <i data-lucide="quote" class="absolute top-6 right-8 w-12 h-12 text-slate-200"></i>
+                    <div class="flex items-center gap-1 text-accent mb-4">
+                        <i data-lucide="star" class="w-4 h-4 fill-accent"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-accent"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-accent"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-accent"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-accent"></i>
+                    </div>
+                    <p class="text-slate-600 mb-6 italic">"I regularly visit for SBI Cash deposits out of standard banking hours. Their AEPS service is a lifesaver. Extremely reliable shop for financial needs."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-green-100 text-green-700 font-bold rounded-full flex items-center justify-center">S</div>
+                        <div>
+                            <h4 class="font-bold text-slate-900">Sujatha Shetty</h4>
+                            <p class="text-sm text-slate-500">Small Business Owner</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="bg-slate-50 p-8 rounded-xl border border-slate-100 relative">
+                    <i data-lucide="quote" class="absolute top-6 right-8 w-12 h-12 text-slate-200"></i>
+                    <div class="flex items-center gap-1 text-accent mb-4">
+                        <i data-lucide="star" class="w-4 h-4 fill-accent"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-accent"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-accent"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-accent"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-accent"></i>
+                    </div>
+                    <p class="text-slate-600 mb-6 italic">"Booked KSRTC tickets instantly during the festival rush when the portal was slow. Their broadband speed and staff efficiency is top-notch."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-orange-100 text-accent font-bold rounded-full flex items-center justify-center">M</div>
+                        <div>
+                            <h4 class="font-bold text-slate-900">Manju N.</h4>
+                            <p class="text-sm text-slate-500">Student</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Map Section -->
+    <section id="contact" class="py-20 bg-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row gap-12 bg-white rounded-2xl shadow-lg overflow-hidden border border-slate-200">
+                
+                <!-- Info Side -->
+                <div class="w-full lg:w-1/3 p-8 md:p-12 bg-primary text-white flex flex-col justify-center">
+                    <h2 class="text-3xl font-bold mb-8">Visit Us Today</h2>
+                    <ul class="space-y-6">
+                        <li class="flex gap-4">
+                            <div class="mt-1"><i data-lucide="map-pin" class="w-6 h-6 text-blue-300"></i></div>
+                            <div>
+                                <h4 class="font-bold text-lg mb-1">Our Location</h4>
+                                <p class="text-blue-100">Shop No. 12, Main Bazar Road<br>Near Old Bus Stand<br>India</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-4">
+                            <div class="mt-1"><i data-lucide="phone-call" class="w-6 h-6 text-blue-300"></i></div>
+                            <div>
+                                <h4 class="font-bold text-lg mb-1">Call Us</h4>
+                                <p class="text-blue-100">+91 98765 43210 (Support)<br>+91 87654 32109 (WhatsApp)</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-4">
+                            <div class="mt-1"><i data-lucide="clock" class="w-6 h-6 text-blue-300"></i></div>
+                            <div>
+                                <h4 class="font-bold text-lg mb-1">Working Hours</h4>
+                                <p class="text-blue-100">Monday - Saturday:<br>09:00 AM - 07:00 PM<br><span class="text-orange-300 text-sm">Sunday Closed</span></p>
+                            </div>
+                        </li>
+                    </ul>
+                    <a href="https://wa.me/919876543210" class="mt-10 bg-white text-primary text-center py-3 rounded-md font-bold shadow-md hover:bg-slate-100 transition flex items-center justify-center gap-2">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" class="w-5 h-5"> Start WhatsApp Chat
+                    </a>
+                </div>
+
+                <!-- Map Side -->
+                <div class="w-full lg:w-2/3 h-80 lg:h-auto min-h-[400px]">
+                    <!-- Using an example generic maps embed, replace source with actual shop location URL -->
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15555.22!2d77.6!3d12.9!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTLCsDU0JzAwLjAiTiA3N8KwMzYnMDAuMCJF!5e0!3m2!1sen!2sin!4v1620000000000!5m2!1sen!2sin" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" class="h-full"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-300 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div>
+                <div class="flex items-center gap-2 mb-4 text-white">
+                    <i data-lucide="layers" class="w-6 h-6 text-secondary"></i>
+                    <span class="font-bold text-xl">Integrated <span class="font-light text-slate-400">Technologies</span></span>
+                </div>
+                <p class="text-sm leading-relaxed mb-4 max-w-xs">Your one-stop reliable destination for all local government, banking, travel, and digital services.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center hover:bg-primary transition"><i data-lucide="facebook" class="w-4 h-4"></i></a>
+                    <a href="https://wa.me/919876543210" class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center hover:bg-green-500 transition"><i data-lucide="message-circle" class="w-4 h-4"></i></a>
+                </div>
+            </div>
+            
+            <div>
+                <h4 class="text-white font-bold mb-4">Quick Links</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#services" class="hover:text-white transition">All Services</a></li>
+                    <li><a href="#about" class="hover:text-white transition">Why Choose Us</a></li>
+                    <li><a href="#testimonials" class="hover:text-white transition">Customer Reviews</a></li>
+                    <li><a href="#contact" class="hover:text-white transition">Contact & Map</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-white font-bold mb-4">Official Notice</h4>
+                <p class="text-sm bg-slate-800 p-4 rounded-lg border border-slate-700">
+                    <i data-lucide="info" class="w-4 h-4 inline mb-1 text-slate-400"></i> We are an authorized operator for Common Service Center (CSC) and an officially recognized State Bank of India (CSP) Mini Branch. 
+                </p>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-8 border-t border-slate-800 text-sm text-center">
+            <p>&copy; 2026 Integrated Technologies. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Initialize Icons & Scripts -->
+    <script>
+        // Init Lucide icons
+        lucide.createIcons();
+
+        // Mobile menu toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        let isMenuOpen = false;
+
+        menuBtn.addEventListener('click', () => {
+            isMenuOpen = !isMenuOpen;
+            if (isMenuOpen) {
+                mobileMenu.classList.remove('hidden');
+                menuIcon.setAttribute('data-lucide', 'x');
+            } else {
+                mobileMenu.classList.add('hidden');
+                menuIcon.setAttribute('data-lucide', 'menu');
+            }
+            lucide.createIcons(); // Re-render the new icon
+        });
+
+        // Close menu on link click
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                isMenuOpen = false;
+                mobileMenu.classList.add('hidden');
+                menuIcon.setAttribute('data-lucide', 'menu');
+                lucide.createIcons();
+            });
+        });
+    </script>
+</body>
+</html>
